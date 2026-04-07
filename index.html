@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Day Consulting — AI Integration for Service Businesses</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:        #011638;
+  --navy-mid:    #0a1f3a;
+  --navy-light:  #122848;
+  --white:       #ffffff;
+  --rule:        rgba(255,255,255,0.10);
+  --muted:       rgba(255,255,255,0.52);
+  --accent:      #ff4937;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'Roboto', sans-serif;
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* GRAIN OVERLAY */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/></filter><rect width='256' height='256' filter='url(%23n)'/></svg>");
+  background-size: 200px 200px;
+}
+
+/* ─── NAV ─────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(1,22,56,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--rule);
+  padding: 0 48px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.nav-links { display: flex; gap: 40px; list-style: none; }
+.nav-links a {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover         { color: var(--white); }
+.nav-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.nav-cta {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  border: 1.5px solid rgba(255,255,255,0.28);
+  padding: 9px 22px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.nav-cta:hover         { background: white; color: var(--navy); border-color: white; }
+.nav-cta:active        { opacity: 0.85; }
+.nav-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* Mobile hamburger */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+.nav-hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--white);
+  transition: transform 0.22s, opacity 0.22s;
+}
+.nav-hamburger:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.nav-drawer {
+  display: none;
+  position: fixed;
+  top: 64px; left: 0; right: 0;
+  background: rgba(1,22,56,0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--rule);
+  padding: 24px 24px 32px;
+  z-index: 99;
+  flex-direction: column;
+}
+.nav-drawer.open { display: flex; }
+.nav-drawer a {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  transition: color 0.2s;
+}
+.nav-drawer a:last-child { border-bottom: none; }
+.nav-drawer a:hover { color: var(--white); }
+
+/* ─── HERO ────────────────────────────────── */
+#home {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 128px 48px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+#home::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 60% at 78% 30%, rgba(255,73,55,0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 70% at 10% 80%, rgba(1,50,130,0.32) 0%, transparent 60%);
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 32px;
+  position: relative;
+}
+h1.hero-headline {
+  font-size: clamp(48px, 6vw, 80px);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 32px;
+  max-width: 900px;
+  position: relative;
+}
+h1.hero-headline span { color: var(--accent); }
+.hero-subhead {
+  font-size: 19px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 48px;
+  max-width: 560px;
+  position: relative;
+}
+.hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; position: relative; }
+
+/* ─── BUTTONS ─────────────────────────────── */
+.btn-primary {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--white);
+  color: var(--navy);
+  padding: 15px 32px;
+  text-decoration: none;
+  display: inline-block;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-primary:hover         { opacity: 0.88; }
+.btn-primary:active        { transform: scale(0.98); }
+.btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.btn-ghost {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+  padding: 15px 32px;
+  border: 1.5px solid var(--rule);
+  text-decoration: none;
+  display: inline-block;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.btn-ghost:hover         { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.05); }
+.btn-ghost:active        { transform: scale(0.98); }
+.btn-ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* ─── SHARED ──────────────────────────────── */
+.full-rule { border: none; border-top: 1px solid var(--rule); margin: 0; }
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+
+h2.section-headline {
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 0;
+}
+
+/* ─── PROBLEM STATEMENT ───────────────────── */
+#problem {
+  background: var(--navy-mid);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 80px 48px;
+}
+.problem-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.problem-left h2 { margin-bottom: 0; }
+.problem-right p {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.82;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.problem-right p:last-child { margin-bottom: 0; }
+.problem-right p strong { color: var(--white); font-weight: 500; }
+
+/* ─── WHY TDC (consolidated) ─────────────── */
+#why {
+  padding: 100px 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.why-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+  margin-bottom: 56px;
+}
+.why-copy h2 { margin-bottom: 20px; }
+.why-lede {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.why-copy p {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.82;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.why-copy p:last-child { margin-bottom: 0; }
+.why-copy p strong { color: var(--white); font-weight: 500; }
+
+/* 2×2 proof card grid */
+.proof-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.proof-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--rule);
+  padding: 24px 28px;
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.2),
+    0 8px 32px rgba(0,0,0,0.16),
+    0 1px 0 rgba(255,255,255,0.04) inset;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.proof-card:hover {
+  background: rgba(255,255,255,0.055);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.28), 0 12px 40px rgba(0,0,0,0.2);
+}
+.proof-card-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+  opacity: 0.65;
+}
+.proof-card-text {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.6;
+}
+
+/* built list */
+.why-built {
+  padding-top: 48px;
+  border-top: 1px solid var(--rule);
+}
+.why-built-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+.why-built-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.65;
+  padding-top: 4px;
+}
+.why-built-desc {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.why-built-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid var(--rule);
+}
+.why-built-item {
+  background: var(--navy);
+  padding: 20px 22px;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.75);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.why-built-item .item-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+/* ─── SERVICES ────────────────────────────── */
+#services {
+  background: var(--navy-mid);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 100px 48px;
+}
+.services-inner { max-width: 1100px; margin: 0 auto; }
+.services-header { margin-bottom: 64px; }
+.services-header p {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--muted);
+  margin-top: 16px;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.service-card {
+  background: var(--navy-mid);
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.service-card:hover {
+  background: var(--navy-light);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.service-card:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.service-card.cta-card {
+  background: rgba(255,73,55,0.05);
+  border-left: 2px solid var(--accent);
+}
+.service-card.cta-card:hover { background: rgba(255,73,55,0.09); box-shadow: none; }
+.service-number {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  opacity: 0.65;
+}
+.service-card.cta-card .service-number { opacity: 1; }
+.service-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.service-desc {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--muted);
+  flex: 1;
+}
+.service-tag {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  align-self: flex-start;
+  opacity: 0.65;
+}
+
+/* ─── IN PRACTICE ─────────────────────────── */
+#in-practice {
+  background: var(--navy-mid);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 100px 48px;
+}
+.in-practice-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.in-practice-left h2 { margin-bottom: 16px; }
+.in-practice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid var(--rule);
+}
+.in-practice-item {
+  background: var(--navy-mid);
+  padding: 22px 28px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  transition: background 0.2s;
+}
+.in-practice-item:hover { background: var(--navy-light); }
+.in-practice-arrow { font-size: 11px; font-weight: 700; color: var(--accent); flex-shrink: 0; }
+.in-practice-text { font-size: 15px; font-weight: 400; color: var(--white); line-height: 1.5; }
+
+/* ─── PROCESS ─────────────────────────────── */
+#process { padding: 100px 48px; }
+.process-inner { max-width: 1100px; margin: 0 auto; }
+.process-header { margin-bottom: 64px; }
+.process-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.step { border-top: 2px solid var(--rule); padding-top: 32px; }
+.step.active { border-top-color: var(--accent); }
+.step-number {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  margin-bottom: 16px;
+  opacity: 0.6;
+}
+.step-title { font-size: 22px; font-weight: 700; color: var(--white); line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 14px; }
+.step-desc { font-size: 14px; font-weight: 300; line-height: 1.78; color: var(--muted); }
+
+/* ─── CONTACT ─────────────────────────────── */
+#contact {
+  padding: 100px 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.contact-left h2 { margin-bottom: 20px; }
+.contact-body { font-size: 17px; font-weight: 300; color: var(--muted); line-height: 1.75; margin-bottom: 32px; }
+.contact-email {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--white);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 4px;
+  display: inline-block;
+  transition: border-color 0.2s, color 0.2s;
+}
+.contact-email:hover         { border-color: var(--accent); color: var(--accent); }
+.contact-email:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  padding: 13px 12px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 20px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.contact-form input:focus,
+.contact-form textarea:focus { border-bottom-color: rgba(255,255,255,0.4); }
+.contact-form textarea { height: 100px; resize: none; }
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color: rgba(255,255,255,0.22); }
+.contact-form button {
+  width: 100%;
+  background: var(--white);
+  color: var(--navy);
+  border: none;
+  padding: 15px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.contact-form button:hover         { opacity: 0.88; }
+.contact-form button:active        { transform: scale(0.99); }
+.contact-form button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* ─── FOOTER ──────────────────────────────── */
+footer { border-top: 1px solid var(--rule); padding: 36px 48px; }
+.footer-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+.footer-logo { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+.footer-copy { font-size: 11px; color: rgba(255,255,255,0.28); letter-spacing: 0.04em; }
+
+/* ─── SCROLL REVEAL ───────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible          { opacity: 1; transform: translateY(0); }
+.reveal.reveal-delay-1   { transition-delay: 0.1s; }
+.reveal.reveal-delay-2   { transition-delay: 0.2s; }
+.reveal.reveal-delay-3   { transition-delay: 0.3s; }
+
+/* ─── HERO ANIMATION ──────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+#home > * { animation: fadeUp 0.55s ease both; }
+#home > *:nth-child(1) { animation-delay: 0.05s; }
+#home > *:nth-child(2) { animation-delay: 0.15s; }
+#home > *:nth-child(3) { animation-delay: 0.25s; }
+#home > *:nth-child(4) { animation-delay: 0.35s; }
+
+/* ─── RESPONSIVE ──────────────────────────── */
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .nav-links, .nav-cta { display: none; }
+  .nav-hamburger { display: flex; }
+
+  #home     { padding: 100px 20px 60px; }
+  #problem  { padding: 60px 20px; }
+  .problem-inner { grid-template-columns: 1fr; gap: 32px; }
+  #why      { padding: 72px 20px; }
+  .why-top  { grid-template-columns: 1fr; gap: 36px; }
+  .proof-grid { grid-template-columns: 1fr; }
+  .why-built-header { grid-template-columns: 1fr; gap: 12px; }
+  .why-built-list { grid-template-columns: 1fr 1fr; }
+  #services { padding: 72px 20px; }
+  #in-practice { padding: 72px 20px; }
+  .in-practice-inner { grid-template-columns: 1fr; gap: 40px; }
+  #process  { padding: 72px 20px; }
+  #contact  { padding: 72px 20px; grid-template-columns: 1fr; gap: 40px; }
+  footer    { padding: 28px 20px; }
+
+  .services-grid  { grid-template-columns: 1fr; }
+  .process-steps  { grid-template-columns: 1fr; }
+  .why-built-list { grid-template-columns: 1fr 1fr; }
+  .footer-inner   { flex-direction: column; gap: 12px; text-align: center; }
+}
+@media (max-width: 600px) {
+  .why-built-list { grid-template-columns: 1fr; }
+  .proof-grid     { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">The Day Consulting</a>
+  <ul class="nav-links">
+    <li><a href="#services">What We Do</a></li>
+    <li><a href="#process">How We Work</a></li>
+    <li><a href="#why">Why TDC</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get In Touch</a>
+  <button class="nav-hamburger" aria-label="Open menu" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-drawer" id="nav-drawer">
+  <a href="#services" onclick="closeNav()">What We Do</a>
+  <a href="#process" onclick="closeNav()">How We Work</a>
+  <a href="#why" onclick="closeNav()">Why TDC</a>
+  <a href="#contact" onclick="closeNav()">Get In Touch</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-eyebrow">AI Integration For Service Businesses</div>
+  <h1 class="hero-headline">AI Is Everywhere.<br>Making It Work Inside<br>Your Business Is A<br><span>Different Problem.</span></h1>
+  <p class="hero-subhead">We help profitable service businesses build AI into their business.</p>
+  <div class="hero-ctas">
+    <a href="#contact" class="btn-primary">Work With Us</a>
+    <a href="#services" class="btn-ghost">What We Do</a>
+  </div>
+</section>
+
+<!-- PROBLEM STATEMENT -->
+<section id="problem">
+  <div class="problem-inner">
+    <div class="problem-left reveal">
+      <div class="eyebrow">The Problem</div>
+      <h2 class="section-headline">Most Businesses Are Experimenting.<br>Almost None Are Building.</h2>
+    </div>
+    <div class="problem-right reveal reveal-delay-1">
+      <p>There's a gap between having access to AI tools and having AI that actually runs inside your business. Most companies are stuck in the first stage — testing tools, running pilots, getting excited about what's possible.</p>
+      <p><strong>Almost none are in the second stage: AI that operates their business, compounds over time, and creates a real competitive advantage.</strong></p>
+      <p>That gap is where we work.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY TDC (consolidated) -->
+<section id="why">
+  <!-- top: copy left, 2×2 proof cards right -->
+  <div class="why-top">
+    <div class="why-copy reveal">
+      <div class="eyebrow">Why The Day Consulting</div>
+      <h2 class="section-headline">We Get It —<br>Because We Are You.</h2>
+      <p class="why-lede">We're technologists who have built and run agencies, commercial service businesses, and complex operations.</p>
+      <p>We started building AI systems and digital products inside our own companies out of necessity — to compete, to operate smarter, to scale without adding unnecessary overhead.</p>
+      <p>We built them. Broke them. Rebuilt them. <strong>Now we bring that process to you — so you skip the trial and error and get straight to what works.</strong></p>
+      <p>We work with a small number of clients at a time. That's intentional. <strong>Every engagement gets our full attention.</strong></p>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card reveal">
+        <div class="proof-card-label">Our Approach</div>
+        <div class="proof-card-text">Individualized strategy built from the inside out — not a generic playbook dropped in from the outside.</div>
+      </div>
+      <div class="proof-card reveal reveal-delay-1">
+        <div class="proof-card-label">Our Standard</div>
+        <div class="proof-card-text">Every solution is built and battle-tested in our own operations before it's offered to a client.</div>
+      </div>
+      <div class="proof-card reveal reveal-delay-1">
+        <div class="proof-card-label">Our Focus</div>
+        <div class="proof-card-text">Profitable, healthy service businesses ready to grow smarter — not startups or companies in distress.</div>
+      </div>
+      <div class="proof-card reveal reveal-delay-2">
+        <div class="proof-card-label">Our Pricing</div>
+        <div class="proof-card-text">Fixed-price, scoped engagements. You know exactly what you're getting before you sign anything.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- bottom: what we've built — horizontal 4-col list -->
+  <div class="why-built reveal">
+    <div class="why-built-header">
+      <div class="why-built-label">What We've Built Inside Our Own Operations</div>
+      <div class="why-built-desc">All built, broken, and refined inside our own service businesses — before we bring them to yours.</div>
+    </div>
+    <div class="why-built-list">
+      <div class="why-built-item">
+        <span class="item-label">Command Center</span>
+        Internal operating system — forms, work orders, checklists, and scheduling in one place
+      </div>
+      <div class="why-built-item">
+        <span class="item-label">Automation</span>
+        End-to-end automations that replace the most manual, repetitive work
+      </div>
+      <div class="why-built-item">
+        <span class="item-label">Data Layer</span>
+        Connected systems — CRM, finance, and operations talking to each other
+      </div>
+      <div class="why-built-item">
+        <span class="item-label">AI Agents</span>
+        AI that supports decision-making, lead generation, and operational insight
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-rule">
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="services-header reveal">
+      <div class="eyebrow">What We Do</div>
+      <h2 class="section-headline">AI Solutions Built For<br>How Your Business Actually Runs.</h2>
+      <p>Choose a starting point — or let us help you find the right one.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-number">01</div>
+        <div class="service-title">AI Audit & Roadmap</div>
+        <span class="service-tag">Audit</span>
+        <p class="service-desc">Every engagement starts here. We get inside your business — your data, workflows, and systems — and map exactly where AI can move the needle. You leave with a prioritized roadmap, clear next steps, and a recommendation on what to build first.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-number">02</div>
+        <div class="service-title">Workflow Automation</div>
+        <span class="service-tag">Automation</span>
+        <p class="service-desc">We identify your most time-consuming, repetitive processes and automate them end-to-end. Scheduling, invoicing, reporting, compliance, and job workflows — built, tested, documented, and handed off. Scoped per workflow, not by the hour.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-number">03</div>
+        <div class="service-title">Internal Operating System</div>
+        <span class="service-tag">System Build</span>
+        <p class="service-desc">A centralized command center built for how your business runs — digital forms, work orders, checklists, fleet management, accounting workflows, and QA tracking. One place for your entire team to operate.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-number">04</div>
+        <div class="service-title">Connected Data + AI Query Layer</div>
+        <span class="service-tag">Data Layer</span>
+        <p class="service-desc">We connect your fragmented data sources — CRM, finance, and operations — into one unified system, then layer a natural language interface on top. Ask a question about your business in plain English and get a real answer in seconds.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-number">05</div>
+        <div class="service-title">AI Sales Intelligence</div>
+        <span class="service-tag">Growth Engine</span>
+        <p class="service-desc">A custom AI agent that handles market research and lead generation automatically. Tell it what you're looking for — it builds a qualified lead database and pushes it directly into your CRM. Market research in minutes, not weeks.</p>
+      </div>
+      <div class="service-card cta-card reveal reveal-delay-2">
+        <div class="service-number">?</div>
+        <div class="service-title">Not Sure Where To Start?</div>
+        <p class="service-desc">That's exactly what the AI Audit is for. Most clients come to us knowing something needs to change — they just don't know what to build first. We figure that out together.</p>
+        <a href="#contact" class="btn-primary" style="margin-top:8px;text-align:center;font-size:10px;padding:12px 20px;">Start With The Audit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IN PRACTICE -->
+<section id="in-practice">
+  <div class="in-practice-inner">
+    <div class="in-practice-left reveal">
+      <div class="eyebrow">In Practice</div>
+      <h2 class="section-headline">What This Looks Like Inside Your Business.</h2>
+    </div>
+    <div class="in-practice-list reveal reveal-delay-1">
+      <div class="in-practice-item">
+        <span class="in-practice-arrow">→</span>
+        <span class="in-practice-text">A dashboard where you can ask your business questions in plain English</span>
+      </div>
+      <div class="in-practice-item">
+        <span class="in-practice-arrow">→</span>
+        <span class="in-practice-text">Work orders, scheduling, and reporting fully automated</span>
+      </div>
+      <div class="in-practice-item">
+        <span class="in-practice-arrow">→</span>
+        <span class="in-practice-text">CRM, finance, and operations systems that actually connect</span>
+      </div>
+      <div class="in-practice-item">
+        <span class="in-practice-arrow">→</span>
+        <span class="in-practice-text">Real-time visibility into revenue, margins, and performance</span>
+      </div>
+      <div class="in-practice-item">
+        <span class="in-practice-arrow">→</span>
+        <span class="in-practice-text">AI-assisted lead generation feeding directly into your pipeline</span>
+      </div>
+      <div class="in-practice-item">
+        <span class="in-practice-arrow">→</span>
+        <span class="in-practice-text">Internal systems your team actually uses — not more tools to manage</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-inner">
+    <div class="process-header reveal">
+      <div class="eyebrow">How We Work</div>
+      <h2 class="section-headline">We Get To Know Your Business<br>Before We Touch Anything.</h2>
+    </div>
+    <div class="process-steps">
+      <div class="step active reveal">
+        <div class="step-number">Step 01</div>
+        <div class="step-title">Discover</div>
+        <p class="step-desc">We start by understanding your business from the inside out — your data sources, your workflows, your team, your goals. No assumptions. No generic playbooks. Every business is different and we treat it that way.</p>
+      </div>
+      <div class="step active reveal reveal-delay-1">
+        <div class="step-number">Step 02</div>
+        <div class="step-title">Design</div>
+        <p class="step-desc">Based on what we find, we build a custom solution — scoped, priced, and sequenced to deliver the highest impact first. You approve the plan before we build a single thing.</p>
+      </div>
+      <div class="step active reveal reveal-delay-2">
+        <div class="step-number">Step 03</div>
+        <div class="step-title">Deploy</div>
+        <p class="step-desc">We build, test, document, and hand off — with training for your team and ongoing support built in. Your systems keep running. Your team keeps moving. The work compounds over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-rule">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left reveal">
+    <div class="eyebrow">Get In Touch</div>
+    <h2 class="section-headline">Tell Us What You're Working On.</h2>
+    <p class="contact-body">Whether you're ready to start or just want to understand what's possible — we'd love to hear about your business. We'll respond within 24 hours.</p>
+    <a href="mailto:dayna@thedayconsulting.com" class="contact-email">dayna@thedayconsulting.com</a>
+  </div>
+  <div class="contact-right reveal reveal-delay-1">
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <input type="text" placeholder="Your Name" required>
+      <input type="text" placeholder="Your Business & Industry" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Tell us about your business and what you're looking to solve..."></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">The Day Consulting</div>
+    <div class="footer-copy">© 2026 The Day Consulting, LLC. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+function toggleNav() {
+  document.getElementById('nav-drawer').classList.toggle('open');
+}
+function closeNav() {
+  document.getElementById('nav-drawer').classList.remove('open');
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.textContent = "Message Sent — We'll Be In Touch.";
+  btn.style.background = '#ff4937';
+  btn.style.color = '#011638';
+  setTimeout(() => {
+    btn.textContent = 'Send Message';
+    btn.style.background = '';
+    btn.style.color = '';
+    e.target.reset();
+  }, 3000);
+}
+</script>
+
+</body>
+</html>

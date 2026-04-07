@@ -1,0 +1,9 @@
+.claude/
+CLAUDE.md
+tdc-AI-homepage.html
+serve.mjs
+screenshot.mjs
+temporary screenshots/
+node_modules/
+package.json
+package-lock.json
